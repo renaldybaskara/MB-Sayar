@@ -1,3 +1,44 @@
 <resources>
     <string name="app_name">MB Sayar</string>
+    <string name="version_display">MB Sayar V%s</string>
+
+    <string name="list_title">MB Sayar</string>
+    <string name="list_add_measurement">Add measurement</string>
+    <string name="list_empty">No measurements yet. Tap + to create one.</string>
+
+    <string name="state_scheduled">Scheduled</string>
+    <string name="state_active">Active</string>
+    <string name="state_ready_to_calculate">Ready to Calculate</string>
+    <string name="state_calculated">Calculated</string>
+
+    <string name="create_title">Create Measurement</string>
+    <string name="create_start_date">Start Date</string>
+    <string name="create_start_time">Start Time</string>
+    <string name="create_end_date">End Date</string>
+    <string name="create_end_time">End Time</string>
+    <string name="create_save">Save Measurement</string>
+    <string name="error_end_before_start">End time must be later than start time.</string>
+
+    <string name="detail_title">Measurement Detail</string>
+    <string name="detail_calculate">Calculate</string>
+    <string name="detail_calculating">Calculating network usage…</string>
+    <string name="detail_delete">Delete</string>
+    <string name="detail_delete_confirm_title">Delete Measurement</string>
+    <string name="detail_delete_confirm_message">This measurement will be permanently removed. This does not affect Android\'s own network-statistics history.</string>
+    <string name="detail_mobile_download">Mobile Download</string>
+    <string name="detail_mobile_upload">Mobile Upload</string>
+    <string name="detail_mobile_total">Mobile Total</string>
+    <string name="detail_wifi_download">Wi-Fi Download</string>
+    <string name="detail_wifi_upload">Wi-Fi Upload</string>
+    <string name="detail_wifi_total">Wi-Fi Total</string>
+    <string name="detail_covered_window_caveat">Android reported data for %1$s → %2$s (you requested %3$s → %4$s). Values near the edges of a period may be over-counted because Android reports usage in fixed time blocks.</string>
+    <string name="detail_permission_missing">Usage Access permission is required.</string>
+    <string name="detail_grant_permission">Grant Permission</string>
+    <string name="error_period_not_finished">Measurement period has not finished yet.</string>
+    <string name="error_stats_unavailable">Network usage data is unavailable for this period.</string>
+    <string name="error_calculation_failed">Unable to calculate network usage. Please try again.</string>
+
+    <string name="action_cancel">Cancel</string>
+
+    <string name="about_title">About</string>
 </resources>
