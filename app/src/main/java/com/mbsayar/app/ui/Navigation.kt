@@ -29,7 +29,8 @@ fun MbSayarNavHost(container: AppContainer) {
             MeasurementListScreen(
                 viewModel = MeasurementListViewModel(container.repository),
                 onAddClick = { navController.navigate(ROUTE_CREATE) },
-                onMeasurementClick = { id -> navController.navigate("detail/$id") }
+                onMeasurementClick = { id -> navController.navigate("detail/$id") },
+                onAboutClick = { navController.navigate(ROUTE_ABOUT) }
             )
         }
         composable(ROUTE_CREATE) {
