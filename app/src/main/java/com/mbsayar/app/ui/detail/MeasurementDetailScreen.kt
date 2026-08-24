@@ -3,6 +3,8 @@ package com.mbsayar.app.ui.detail
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.AlertDialog
 import androidx.compose.material3.Button
 import androidx.compose.material3.CircularProgressIndicator
@@ -42,7 +44,13 @@ fun MeasurementDetailScreen(
     val df = DateFormat.getDateTimeInstance(DateFormat.SHORT, DateFormat.SHORT)
 
     Scaffold(topBar = { TopAppBar(title = { Text(stringResource(R.string.detail_title)) }) }) { padding ->
-        Column(Modifier.padding(padding).fillMaxSize().padding(16.dp)) {
+        Column(
+            Modifier
+                .padding(padding)
+                .fillMaxSize()
+                .verticalScroll(rememberScrollState())
+                .padding(16.dp)
+        ) {
             measurement?.let { m ->
                 Text("${df.format(Date(m.startTime))} → ${df.format(Date(m.endTime))}")
 
