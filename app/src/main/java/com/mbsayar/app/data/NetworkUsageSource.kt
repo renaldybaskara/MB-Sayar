@@ -34,11 +34,11 @@ fun sumBuckets(buckets: List<BucketSample>, requestedStart: Long, requestedEnd: 
     return BucketSummary(rxBytes = rx, txBytes = tx, coveredStart = earliest, coveredEnd = latest)
 }
 
-open class NetworkUsageSource(private val statsManager: NetworkStatsManager) {
+open class NetworkUsageSource(private val statsManager: NetworkStatsManager?) {
 
     open fun querySummary(networkType: Int, start: Long, end: Long): BucketSummary {
         val buckets = mutableListOf<BucketSample>()
-        val stats: NetworkStats = statsManager.querySummary(networkType, null, start, end)
+        val stats: NetworkStats = statsManager!!.querySummary(networkType, null, start, end)
         try {
             val bucket = NetworkStats.Bucket()
             while (stats.hasNextBucket()) {
