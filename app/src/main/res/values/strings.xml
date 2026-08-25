@@ -30,10 +30,14 @@
     <string name="error_invalid_time">Enter an hour from 00–23 and a minute from 00–59.</string>
 
     <string name="detail_title">Measurement Detail</string>
+    <string name="detail_measurement_summary">Usage measurement</string>
+    <string name="detail_started">Started</string>
+    <string name="detail_ended">Ended</string>
+    <string name="detail_data_used">Data used</string>
     <string name="detail_period">Measurement period</string>
     <string name="detail_calculate">Calculate</string>
     <string name="detail_calculating">Calculating network usage…</string>
-    <string name="detail_delete">Delete</string>
+    <string name="detail_delete">Delete measurement</string>
     <string name="detail_delete_confirm_title">Delete Measurement</string>
     <string name="detail_delete_confirm_message">This measurement will be permanently removed. This does not affect Android\'s own network-statistics history.</string>
     <string name="detail_mobile_download">Mobile Download</string>

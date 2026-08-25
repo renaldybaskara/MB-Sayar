@@ -43,7 +43,8 @@ fun MbSayarNavHost(container: AppContainer) {
             val id = backStackEntry.arguments?.getLong("id") ?: return@composable
             MeasurementDetailScreen(
                 viewModel = MeasurementDetailViewModel(measurementId = id, repository = container.repository),
-                onDeleted = { navController.popBackStack() }
+                onDeleted = { navController.popBackStack() },
+                onBack = { navController.popBackStack() }
             )
         }
     }
