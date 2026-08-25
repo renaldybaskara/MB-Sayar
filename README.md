@@ -222,6 +222,43 @@ yourself, once.
    file is intentionally excluded from version control because the path
    is different on everyone's machine.
 
+### Quick start from here: one-click build and run
+
+Now that Android Studio is installed and `local.properties` exists,
+you don't need to do anything else below — just double-click
+**`Run-MB-Sayar.bat`** in the project's root folder (the same folder as
+this README). No commands to type.
+
+It will automatically:
+- find Java (from Android Studio) and the Android SDK on your computer
+- build the app, producing an installable `.apk` file (its exact
+  location is printed at the end)
+- if a phone or emulator is connected and ready, also install and
+  launch the app on it automatically
+
+If no phone or emulator is connected, it still builds the `.apk` file
+for you to install by hand later — see
+["Installing without a USB cable"](#installing-without-a-usb-cable-copy-the-apk-file-to-your-phone)
+below for how to get that file onto a phone. If you don't have an
+emulator set up yet, continue with Steps 3-5 below first.
+
+If something isn't set up yet (no device connected, etc.), it prints a
+plain-English explanation of what's wrong and what to do next, instead
+of a technical error.
+
+> **Note:** If you type Gradle commands directly into a terminal
+> (e.g. `.\gradlew.bat assembleDebug`) instead of double-clicking
+> `Run-MB-Sayar.bat`, you may hit `ERROR: JAVA_HOME is not set`. That's
+> because a plain terminal doesn't know where Java is — `Run-MB-Sayar.bat`
+> finds it automatically, so this error can't happen when using it. To
+> fix it for direct terminal use instead, see
+> ["JAVA_HOME"](#if-something-goes-wrong) in the troubleshooting table
+> near the bottom of this README.
+
+If you'd rather use Android Studio's own Run button instead of the
+script, or want to understand what the script is doing under the hood,
+continue with the manual steps below.
+
 ### Step 3: Open the project
 
 - Launch Android Studio
@@ -327,6 +364,10 @@ messaging app, or copy it over Wi-Fi — and install it by tapping it.
 # macOS / Linux
 ./gradlew assembleDebug
 ```
+
+> **Note (Windows):** if this prints `ERROR: JAVA_HOME is not set`, see
+> ["JAVA_HOME"](#if-something-goes-wrong) in the troubleshooting table
+> near the bottom of this README for the one-time fix.
 
 A successful run ends with `BUILD SUCCESSFUL`, and produces the file at:
 
@@ -508,7 +549,7 @@ Same as the general usage steps above:
 | Problem | Likely fix |
 |---|---|
 | `BUILD FAILED` mentioning "SDK location not found" | Step 2 — `local.properties` is missing, or its path is wrong for your computer |
-| `BUILD FAILED` mentioning "JAVA_HOME" | Reinstall/repair Android Studio, or if you're building from the command line without Android Studio installed, install a JDK 17+ separately and set the `JAVA_HOME` environment variable to point at it |
+| `ERROR: JAVA_HOME is not set` (typing Gradle commands directly in a terminal) | Easiest: use `Run-MB-Sayar.bat` instead, which finds Java automatically. To fix it for direct terminal use, set `JAVA_HOME` to Android Studio's bundled Java — in PowerShell: `[System.Environment]::SetEnvironmentVariable('JAVA_HOME', 'C:\Program Files\Android\Android Studio\jbr', 'User')`, then close and reopen your terminal. If Android Studio isn't installed, install a JDK 17+ separately and point `JAVA_HOME` at it instead |
 | Gradle sync never finishes / spins forever | Usually a network issue downloading dependencies the first time — check your internet connection and retry; corporate networks/proxies sometimes need extra configuration in Android Studio's proxy settings |
 | Emulator won't boot | Try a different, lower API level system image, or ensure virtualization is enabled in your computer's BIOS/UEFI settings |
 | "Calculate" always shows a permission error even after granting it | Make sure you granted Usage Access specifically to **MB Sayar** in Settings, not to some other app in the same list |
@@ -542,13 +583,3 @@ real mobile-vs-Wi-Fi traffic. To check that, on a real device:
    note on the detail screen.
 4. Toggle Wi-Fi off and mobile data on (or vice versa) and repeat — the
    inactive category should read close to zero.
-
-## Project docs
-
-- [`docs/superpowers/specs/2026-08-24-mb-sayar-design.md`](docs/superpowers/specs/2026-08-24-mb-sayar-design.md) —
-  the full design spec, including the reasoning behind every deviation
-  from the original PRD (why state isn't persisted, why the record limit
-  isn't enforced, why the bucket-alignment gap is disclosed rather than
-  hidden, etc.)
-- [`docs/superpowers/plans/2026-08-24-mb-sayar-implementation.md`](docs/superpowers/plans/2026-08-24-mb-sayar-implementation.md) —
-  the task-by-task implementation plan the app was built from

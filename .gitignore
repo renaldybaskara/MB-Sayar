@@ -18,3 +18,6 @@ out/
 release/
 .navigation/
 .worktrees/
+
+# Internal planning/spec docs - not needed for building or using the app
+docs/
