@@ -35,6 +35,34 @@ android {
     }
 }
 
+// Renames the built APK from the generic "app-<buildType>.apk" to
+// "MB-Sayar-<versionName>-<buildType>.apk" by copying it under a
+// friendlier name right after each assemble task finishes. Done via a
+// plain Gradle task wired in afterEvaluate (once AGP has registered its
+// own tasks) rather than AGP's variant-output rename API, which has
+// changed across AGP versions (applicationVariants was removed in AGP 9).
+afterEvaluate {
+    listOf("Debug", "Release").forEach { buildTypeName ->
+        val buildTypeLower = buildTypeName.lowercase()
+        val assembleTaskName = "assemble$buildTypeName"
+        if (tasks.findByName(assembleTaskName) != null) {
+            val renameTask = tasks.register("renameApk$buildTypeName") {
+                doLast {
+                    val apkDir = layout.buildDirectory.dir("outputs/apk/$buildTypeLower").get().asFile
+                    val builtApk = apkDir.listFiles()?.firstOrNull { it.name.endsWith(".apk") }
+                    if (builtApk != null) {
+                        val renamed = File(apkDir, "MB-Sayar-${android.defaultConfig.versionName}-$buildTypeLower.apk")
+                        builtApk.copyTo(renamed, overwrite = true)
+                    }
+                }
+            }
+            tasks.named(assembleTaskName).configure {
+                finalizedBy(renameTask)
+            }
+        }
+    }
+}
+
 dependencies {
     implementation(libs.core.ktx)
     implementation(libs.lifecycle.runtime.ktx)
