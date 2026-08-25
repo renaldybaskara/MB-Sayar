@@ -115,7 +115,7 @@ Both succeeded → combine, save, show results
 Either failed   → save nothing → "Unable to calculate network usage. Please try again."
 ```
 
-## Requirements and permissions
+## Requirements and permissions (what the app needs when running)
 
 - **minSdk 29** (Android 10), **target/compileSdk 37**
 - The only permission the app ever requests is **Usage Access**
@@ -134,68 +134,206 @@ export, cloud sync, and any backend — none of these exist in MB Sayar,
 and none are planned. The app measures *total device usage* for a period
 you explicitly ask about, nothing more.
 
-## Running the project
+## Building and running the app (step by step)
 
-### Prerequisites
+This section assumes no prior Android development experience. If you
+just want to try the app, follow these steps in order.
 
-- **JDK 17+** (Android Studio ships one; point `JAVA_HOME` at it if you
-  don't have a separate JDK installed)
-- **Android SDK** with:
-  - Platform 37 (`platforms;android-37`)
-  - Build-tools 36.0.0
-  - Platform-tools (`adb`)
-- An emulator (API 29+, API 30+ recommended for a realistic Usage Access
-  UI) or a physical Android device with USB debugging enabled
+### What you need to install first
 
-### First-time setup
+You need three things on your computer before you can build MB Sayar.
+If you already have Android Studio installed, you likely have all three
+already — skip to [Step 3](#step-3-open-the-project) below.
 
-Create `local.properties` in the project root (this file is gitignored —
-it's machine-specific and should never be committed):
+**1. A JDK (Java Development Kit), version 17 or newer**
 
-```properties
-sdk.dir=C:\\Users\\<you>\\AppData\\Local\\Android\\Sdk
-```
+This is the compiler toolchain the build uses. If you install Android
+Studio (next step), you do not need to install this separately — Android
+Studio comes with its own JDK built in.
 
-(On macOS/Linux: `sdk.dir=/Users/<you>/Library/Android/sdk` or
-`/home/<you>/Android/Sdk`.)
+**2. Android Studio**
 
-### Build
+This is the official tool for building Android apps, and by far the
+easiest way to get everything else (the Android SDK, an emulator, etc.)
+set up correctly.
+
+- Download it from: https://developer.android.com/studio
+- Run the installer and follow its setup wizard. When it asks, let it
+  install the **Android SDK**, **Android SDK Platform**, and
+  **Android Virtual Device** — these are checked by default, just click
+  through.
+- The first time you open Android Studio, its "Welcome" wizard finishes
+  the SDK setup for you. Let it complete before moving on.
+
+**3. The Android SDK components this specific app needs**
+
+Android Studio's setup wizard usually installs a recent SDK version
+automatically, but MB Sayar needs specific pieces. To check/install them:
+
+- Open Android Studio
+- Go to **More Actions → SDK Manager** (or **Tools → SDK Manager** if you
+  already have a project open)
+- Under the **SDK Platforms** tab, tick **Android 17.0 ("Baklava")** —
+  this provides API level 37, which the app is written against
+- Under the **SDK Tools** tab, tick **Android SDK Build-Tools 36**
+- Click **Apply**, then **OK**, and let it download (this can take a
+  few minutes depending on your internet connection)
+
+### Step 1: Get the project onto your computer
+
+If you were given this project as a folder or a zip file, just make sure
+it's unzipped somewhere on your computer — that's it, skip to Step 2.
+
+If you're getting it from a Git repository instead:
 
 ```bash
-# Windows
+git clone <repository-url>
+```
+
+### Step 2: Tell the project where your Android SDK is
+
+Every developer's computer has the Android SDK in a different folder, so
+this one file is **not** included in the project and you create it
+yourself, once.
+
+1. Find your Android SDK folder. Android Studio shows you this path at
+   **Settings/Preferences → Languages & Frameworks → Android SDK** — copy
+   the "Android SDK Location" field. It's usually one of:
+   - Windows: `C:\Users\<your-username>\AppData\Local\Android\Sdk`
+   - macOS: `/Users/<your-username>/Library/Android/sdk`
+   - Linux: `/home/<your-username>/Android/Sdk`
+2. In the project's root folder (the same folder that contains this
+   `README.md`), create a new file named exactly `local.properties`
+   (no file extension) with this single line inside, using **your**
+   path from step 1:
+
+   ```properties
+   sdk.dir=C:\\Users\\<your-username>\\AppData\\Local\\Android\\Sdk
+   ```
+
+   On Windows, backslashes in this file must be doubled (`\\`), as shown
+   above. On macOS/Linux, use regular forward slashes:
+
+   ```properties
+   sdk.dir=/Users/<your-username>/Library/Android/sdk
+   ```
+
+3. Save the file. This step only needs doing once per computer — the
+   file is intentionally excluded from version control because the path
+   is different on everyone's machine.
+
+### Step 3: Open the project
+
+- Launch Android Studio
+- Choose **Open** (not "New Project")
+- Select the project's root folder (the one with this `README.md` in it)
+- Wait for Android Studio to finish "Gradle sync" — you'll see a progress
+  bar at the bottom of the window. This can take a few minutes the first
+  time, since it downloads the exact library versions the project uses.
+  Do not close Android Studio while this is running.
+
+### Step 4: Build the app
+
+You have two ways to do this. Either is fine — pick whichever is more
+comfortable.
+
+**Option A — using Android Studio's buttons (easiest, no typing)**
+
+Once Gradle sync finishes, click the green **▶ Run** button near the top
+of the window. Android Studio will build the app and ask you where to
+run it (see Step 5 below for setting that up first if you haven't).
+
+**Option B — using the command line**
+
+Open a terminal in the project's root folder and run:
+
+```bash
+# Windows (PowerShell or Command Prompt)
 .\gradlew.bat assembleDebug
 
 # macOS / Linux
 ./gradlew assembleDebug
 ```
 
-### Run the tests
+This produces an installable app file (an "APK") at:
+`app/build/outputs/apk/debug/app-debug.apk`
+
+A successful run ends with a line that says `BUILD SUCCESSFUL`. If it
+instead says `BUILD FAILED`, scroll up to the first line starting with
+`ERROR` or `> Task` immediately above a failure — that names the actual
+problem. The most common cause is Step 2 above (SDK path) not being set
+correctly.
+
+### Step 5: Get something to run it on
+
+You need either a virtual Android phone (an "emulator," runs on your
+computer, easiest for most people) or a real Android phone.
+
+**Using an emulator (recommended for trying the app out)**
+
+1. In Android Studio, open **Tools → Device Manager**
+2. Click **Create Device**, pick any phone (e.g. "Pixel 8"), click Next
+3. Pick a system image — anything labeled **API 29** or higher works;
+   **API 30 or newer is recommended** because it shows the real Usage
+   Access permission screen the app needs, which older emulator images
+   sometimes don't render realistically. If the image isn't downloaded
+   yet, click the download icon next to it first.
+4. Finish the wizard, then click the ▶ play icon next to your new device
+   in the Device Manager to boot it
+5. Once it's booted and showing an Android home screen, go back to your
+   project and click **Run** — Android Studio installs and launches the
+   app on it automatically
+
+**Using a real Android phone instead**
+
+1. On the phone: **Settings → About phone**, tap "Build number" 7 times
+   until it says "You are now a developer"
+2. Go to **Settings → Developer options**, turn on **USB debugging**
+3. Connect the phone to your computer with a USB cable
+4. Your phone will show a popup asking to trust this computer — allow it
+5. In Android Studio, your phone should now appear in the device
+   dropdown near the Run button — select it and click **Run**
+
+### Step 6: Use the app
+
+- On first launch, you'll see an empty list with a **+** button.
+- Tap **+**, pick a start date/time and end date/time for what you want
+  to measure, and save.
+- Once that end time has actually passed, open the measurement and tap
+  **Calculate** — Android will ask you to grant "Usage Access" the first
+  time; the app gives you a button that takes you straight to the right
+  Settings screen for that.
+- After granting it and returning to the app, tap **Calculate** again to
+  see the actual Mobile/Wi-Fi numbers.
+
+### If something goes wrong
+
+| Problem | Likely fix |
+|---|---|
+| `BUILD FAILED` mentioning "SDK location not found" | Step 2 — `local.properties` is missing, or its path is wrong for your computer |
+| `BUILD FAILED` mentioning "JAVA_HOME" | Reinstall/repair Android Studio, or if you're building from the command line without Android Studio installed, install a JDK 17+ separately and set the `JAVA_HOME` environment variable to point at it |
+| Gradle sync never finishes / spins forever | Usually a network issue downloading dependencies the first time — check your internet connection and retry; corporate networks/proxies sometimes need extra configuration in Android Studio's proxy settings |
+| Emulator won't boot | Try a different, lower API level system image, or ensure virtualization is enabled in your computer's BIOS/UEFI settings |
+| "Calculate" always shows a permission error even after granting it | Make sure you granted Usage Access specifically to **MB Sayar** in Settings, not to some other app in the same list |
+
+### Running the automated tests (optional, for developers)
+
+These confirm the app's logic works correctly, without needing to
+manually tap through the screens:
 
 ```bash
-# Unit tests (no device needed) — domain logic, repository, ViewModels
+# Unit tests — no device or emulator needed, runs in seconds
 .\gradlew.bat testDebugUnitTest
 
-# Instrumented tests (needs a running emulator or device) — Room DAO
+# Instrumented tests — needs a running emulator or connected device
 .\gradlew.bat connectedDebugAndroidTest
 ```
 
-### Install and run
+### Verifying real network accuracy (optional, needs a real phone)
 
-With an emulator or device connected (`adb devices` should list it):
-
-```bash
-.\gradlew.bat installDebug
-adb shell am start -n com.mbsayar.app/.MainActivity
-```
-
-Or just open the project in Android Studio and press Run — it handles the
-SDK, emulator, and install steps for you.
-
-### Verifying real network accuracy
-
-The unit and instrumented tests above prove the app's logic is correct,
-but they can't prove the *numbers* are accurate — an emulator doesn't
-generate real mobile-vs-Wi-Fi traffic. To check that, on a real device:
+The automated tests above prove the app's logic is correct, but they
+can't prove the *numbers* are accurate — an emulator doesn't generate
+real mobile-vs-Wi-Fi traffic. To check that, on a real device:
 
 1. Grant Usage Access when the app asks.
 2. Create a short measurement period, generate some real traffic during
