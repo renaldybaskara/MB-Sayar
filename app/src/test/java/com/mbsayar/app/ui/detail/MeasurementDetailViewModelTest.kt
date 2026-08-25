@@ -51,7 +51,8 @@ class MeasurementDetailViewModelTest {
                     com.mbsayar.app.data.BucketSummary(rxBytes = 10, txBytes = 5, coveredStart = start, coveredEnd = end)
             },
             hasUsageAccess = { true },
-            now = { 3000L }
+            now = { 3000L },
+            ioDispatcher = testDispatcher
         )
         val viewModel = MeasurementDetailViewModel(measurementId = 1, repository = repository)
 
@@ -67,7 +68,8 @@ class MeasurementDetailViewModelTest {
             dao = FakeDao(entity),
             networkSource = object : NetworkUsageSource(statsManager = null) {},
             hasUsageAccess = { true },
-            now = { 3000L }
+            now = { 3000L },
+            ioDispatcher = testDispatcher
         )
         val viewModel = MeasurementDetailViewModel(measurementId = 1, repository = repository)
 

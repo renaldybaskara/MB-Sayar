@@ -2,13 +2,16 @@ package com.mbsayar.app.data
 
 import com.mbsayar.app.domain.MeasurementState
 import com.mbsayar.app.domain.stateAt
+import kotlinx.coroutines.ExperimentalCoroutinesApi
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.flowOf
+import kotlinx.coroutines.test.UnconfinedTestDispatcher
 import kotlinx.coroutines.test.runTest
 import org.junit.Assert.assertEquals
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
+@OptIn(ExperimentalCoroutinesApi::class)
 class MeasurementRepositoryTest {
 
     private class FakeDao : MeasurementDao {
@@ -40,7 +43,8 @@ class MeasurementRepositoryTest {
             dao = dao,
             networkSource = FakeNetworkSource(),
             hasUsageAccess = { true },
-            now = { 1500L }
+            now = { 1500L },
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler)
         )
         val result = repo.calculate(id)
         assertTrue(result is CalculationResult.PeriodNotFinished)
@@ -54,7 +58,8 @@ class MeasurementRepositoryTest {
             dao = dao,
             networkSource = FakeNetworkSource(),
             hasUsageAccess = { false },
-            now = { 3000L }
+            now = { 3000L },
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler)
         )
         val result = repo.calculate(id)
         assertTrue(result is CalculationResult.PermissionMissing)
@@ -68,7 +73,8 @@ class MeasurementRepositoryTest {
             dao = dao,
             networkSource = FakeNetworkSource(),
             hasUsageAccess = { true },
-            now = { 3000L }
+            now = { 3000L },
+            ioDispatcher = UnconfinedTestDispatcher(testScheduler)
         )
         val result = repo.calculate(id)
         assertTrue(result is CalculationResult.Success)

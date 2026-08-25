@@ -3,8 +3,11 @@ package com.mbsayar.app.data
 import android.net.ConnectivityManager
 import com.mbsayar.app.domain.Measurement
 import com.mbsayar.app.domain.UsageResult
+import kotlinx.coroutines.CoroutineDispatcher
+import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.map
+import kotlinx.coroutines.withContext
 
 sealed interface CalculationResult {
     data class Success(val result: UsageResult) : CalculationResult
@@ -18,7 +21,8 @@ class MeasurementRepository(
     private val dao: MeasurementDao,
     private val networkSource: NetworkUsageSource,
     private val hasUsageAccess: () -> Boolean,
-    private val now: () -> Long = System::currentTimeMillis
+    private val now: () -> Long = System::currentTimeMillis,
+    private val ioDispatcher: CoroutineDispatcher = Dispatchers.IO
 ) {
     fun observeAll(): Flow<List<Measurement>> =
         dao.observeAll().map { entities -> entities.map { it.toDomain() } }
@@ -34,8 +38,11 @@ class MeasurementRepository(
         if (!hasUsageAccess()) return CalculationResult.PermissionMissing
 
         return try {
-            val mobile = networkSource.querySummary(ConnectivityManager.TYPE_MOBILE, entity.startTime, entity.endTime)
-            val wifi = networkSource.querySummary(ConnectivityManager.TYPE_WIFI, entity.startTime, entity.endTime)
+            val (mobile, wifi) = withContext(ioDispatcher) {
+                val mobile = networkSource.querySummary(ConnectivityManager.TYPE_MOBILE, entity.startTime, entity.endTime)
+                val wifi = networkSource.querySummary(ConnectivityManager.TYPE_WIFI, entity.startTime, entity.endTime)
+                mobile to wifi
+            }
 
             val combined = UsageResultEmbedded(
                 mobileRxBytes = mobile.rxBytes,

@@ -57,7 +57,10 @@ fun MeasurementDetailScreen(
                 val state = m.stateAt(System.currentTimeMillis())
                 val currentUiState = uiState
                 when (currentUiState) {
-                    is DetailUiState.Loading -> CircularProgressIndicator()
+                    is DetailUiState.Loading -> {
+                        CircularProgressIndicator()
+                        Text(stringResource(R.string.detail_calculating))
+                    }
                     is DetailUiState.Error -> {
                         Text(currentUiState.message)
                         if (currentUiState.message == stringResource(R.string.detail_permission_missing) ||
