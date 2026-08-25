@@ -306,6 +306,108 @@ computer, easiest for most people) or a real Android phone.
 - After granting it and returning to the app, tap **Calculate** again to
   see the actual Mobile/Wi-Fi numbers.
 
+## Building and installing on your real phone via the command line
+
+If you'd rather skip Android Studio's Run button and do everything from
+a terminal, follow these steps in order. This assumes you've already
+done "What you need to install first" above (JDK, Android Studio, SDK
+components) and Step 2 (created `local.properties`) — those still apply,
+Android Studio is only needed once to install the SDK, not to run these
+commands.
+
+### Step 1: Turn on Developer Options on your phone
+
+1. Open **Settings → About phone** on your phone
+2. Tap **Build number** 7 times in a row — you'll see a message saying
+   "You are now a developer"
+   - On some phones (Samsung, Xiaomi, etc.) this may be under
+     **Settings → About phone → Software information** instead
+
+### Step 2: Turn on USB debugging
+
+1. Go to **Settings → Developer options** (now visible, usually under
+   **Settings → System** or directly in the main Settings list)
+2. Turn on **USB debugging**
+
+### Step 3: Connect your phone and confirm your computer sees it
+
+1. Plug your phone into your computer with a USB cable
+2. Your phone shows a popup: **"Allow USB debugging?"** — tap **Allow**
+   (tick "Always allow from this computer" so you don't repeat this
+   every time)
+3. Open a terminal in the project's root folder and run:
+
+   ```bash
+   # Windows
+   %LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe devices
+
+   # macOS / Linux
+   ~/Library/Android/sdk/platform-tools/adb devices
+   ```
+
+   You should see your phone listed with the word `device` next to it:
+   ```
+   List of devices attached
+   ABCD1234        device
+   ```
+   If it says `unauthorized` instead, check your phone's screen for the
+   "Allow USB debugging?" popup and tap Allow. If nothing is listed at
+   all, try a different USB cable or port, or reconnect the cable.
+
+### Step 4: Build and install in one step
+
+```bash
+# Windows
+.\gradlew.bat installDebug
+
+# macOS / Linux
+./gradlew installDebug
+```
+
+This compiles the app and installs it directly onto your connected
+phone. A successful run ends with `BUILD SUCCESSFUL` and
+`Installed on 1 device`.
+
+### Step 5: Launch the app
+
+Either find **MB Sayar** in your phone's app drawer and tap it, or
+launch it from the terminal:
+
+```bash
+# Windows
+%LOCALAPPDATA%\Android\Sdk\platform-tools\adb.exe shell am start -n com.mbsayar.app/.MainActivity
+
+# macOS / Linux
+~/Library/Android/sdk/platform-tools/adb shell am start -n com.mbsayar.app/.MainActivity
+```
+
+### Step 6: Use the app on your phone
+
+Same as the general usage steps above:
+
+1. Tap **+**, pick a start date/time and an end date/time already in the
+   past (so you can calculate right away instead of waiting) — e.g.
+   start yesterday, end an hour ago
+2. Tap **Save Measurement**, then tap the new entry to open its detail
+   screen
+3. Tap **Calculate** — the first time, MB Sayar will tell you Usage
+   Access permission is required and give you a button that jumps
+   straight to the right Settings screen
+4. Grant **Usage Access** to **MB Sayar** specifically (there will be a
+   list of apps — scroll to find MB Sayar), then go back to the app
+5. Tap **Calculate** again — you'll now see real Mobile and Wi-Fi
+   download/upload numbers for that period, measured from your phone's
+   actual network history
+
+### If your phone doesn't show up in `adb devices`
+
+| Problem | Likely fix |
+|---|---|
+| Nothing listed at all | Try a different USB cable (some cables are charge-only) or a different USB port |
+| Shows as `unauthorized` | Look at your phone's screen for the "Allow USB debugging?" popup — it may be waiting behind other apps; unlock your phone and check |
+| Shows as `offline` | Unplug and replug the cable, or restart the `adb` server: run `adb kill-server` then `adb devices` again |
+| Developer options won't appear after tapping Build number | Make sure you're tapping the *number itself*, not nearby text, and that you're signed into the phone (not on the lock screen) |
+
 ### If something goes wrong
 
 | Problem | Likely fix |
