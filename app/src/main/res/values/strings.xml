@@ -4,12 +4,14 @@
 
     <string name="list_title">MB Sayar</string>
     <string name="list_add_measurement">Add measurement</string>
-    <string name="list_empty">No measurements yet. Tap + to create one.</string>
+    <string name="list_empty">Tap the add button to set up the first period.</string>
+    <string name="list_empty_heading">No measurements yet</string>
+    <string name="list_measurements_heading">Measurements</string>
 
-    <string name="state_scheduled">Scheduled</string>
-    <string name="state_active">Active</string>
-    <string name="state_ready_to_calculate">Ready to Calculate</string>
-    <string name="state_calculated">Calculated</string>
+    <string name="state_scheduled">Inactive</string>
+    <string name="state_active">On progress</string>
+    <string name="state_ready_to_calculate">Ready to calculate</string>
+    <string name="state_calculated">Done calculating</string>
 
     <string name="create_title">Create Measurement</string>
     <string name="create_start_date">Start Date</string>
