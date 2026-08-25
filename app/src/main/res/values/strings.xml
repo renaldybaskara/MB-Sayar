@@ -16,8 +16,16 @@
     <string name="create_start_time">Start Time</string>
     <string name="create_end_date">End Date</string>
     <string name="create_end_time">End Time</string>
+    <string name="create_start_section">Start</string>
+    <string name="create_end_section">End</string>
+    <string name="create_pick_date">Pick date</string>
     <string name="create_save">Save Measurement</string>
     <string name="error_end_before_start">End time must be later than start time.</string>
+    <string name="create_edit_time">Enter time manually</string>
+    <string name="create_enter_time">Enter time</string>
+    <string name="create_hour">Hour</string>
+    <string name="create_minute">Minute</string>
+    <string name="error_invalid_time">Enter an hour from 00–23 and a minute from 00–59.</string>
 
     <string name="detail_title">Measurement Detail</string>
     <string name="detail_calculate">Calculate</string>
@@ -39,6 +47,7 @@
     <string name="error_calculation_failed">Unable to calculate network usage. Please try again.</string>
 
     <string name="action_cancel">Cancel</string>
+    <string name="action_done">Done</string>
 
     <string name="about_title">About</string>
 </resources>

@@ -18,4 +18,9 @@ class TimeOfDayInputTest {
         assertNull(parseTimeOfDay("", "05"))
         assertNull(parseTimeOfDay("ab", "05"))
     }
+
+    @Test
+    fun trimsDirectInputAndAcceptsOneDigitFields() {
+        assertEquals(TimeOfDay(6, 5), parseTimeOfDay(" 6 ", "5 "))
+    }
 }
