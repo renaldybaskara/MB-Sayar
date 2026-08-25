@@ -7,7 +7,6 @@ import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.mbsayar.app.AppContainer
-import com.mbsayar.app.ui.about.AboutScreen
 import com.mbsayar.app.ui.create.CreateMeasurementScreen
 import com.mbsayar.app.ui.create.CreateMeasurementViewModel
 import com.mbsayar.app.ui.detail.MeasurementDetailScreen
@@ -18,7 +17,6 @@ import com.mbsayar.app.ui.list.MeasurementListViewModel
 private const val ROUTE_LIST = "list"
 private const val ROUTE_CREATE = "create"
 private const val ROUTE_DETAIL = "detail/{id}"
-private const val ROUTE_ABOUT = "about"
 
 @Composable
 fun MbSayarNavHost(container: AppContainer) {
@@ -29,8 +27,7 @@ fun MbSayarNavHost(container: AppContainer) {
             MeasurementListScreen(
                 viewModel = MeasurementListViewModel(container.repository),
                 onAddClick = { navController.navigate(ROUTE_CREATE) },
-                onMeasurementClick = { id -> navController.navigate("detail/$id") },
-                onAboutClick = { navController.navigate(ROUTE_ABOUT) }
+                onMeasurementClick = { id -> navController.navigate("detail/$id") }
             )
         }
         composable(ROUTE_CREATE) {
@@ -48,9 +45,6 @@ fun MbSayarNavHost(container: AppContainer) {
                 viewModel = MeasurementDetailViewModel(measurementId = id, repository = container.repository),
                 onDeleted = { navController.popBackStack() }
             )
-        }
-        composable(ROUTE_ABOUT) {
-            AboutScreen()
         }
     }
 }
