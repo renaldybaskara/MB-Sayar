@@ -306,14 +306,101 @@ computer, easiest for most people) or a real Android phone.
 - After granting it and returning to the app, tap **Calculate** again to
   see the actual Mobile/Wi-Fi numbers.
 
+## Installing without a USB cable (copy the APK file to your phone)
+
+If you can't or don't want to connect your phone to this computer with a
+cable, you can build the app once here, then get the resulting file onto
+your phone by any means you like — email it to yourself, upload it to
+Google Drive/Dropbox and download it on your phone, send it via a
+messaging app, or copy it over Wi-Fi — and install it by tapping it.
+
+### Step 1: Build the APK file
+
+```bash
+# Windows
+.\gradlew.bat assembleDebug
+
+# macOS / Linux
+./gradlew assembleDebug
+```
+
+A successful run ends with `BUILD SUCCESSFUL`, and produces the file at:
+
+```
+app/build/outputs/apk/debug/app-debug.apk
+```
+
+That single file (about 30 MB) is the entire installable app — it's
+what you need to get onto your phone.
+
+### Step 2: Get that file onto your phone
+
+Any of these work — pick whichever is easiest for you:
+
+- **Email it to yourself**, open the email on your phone, tap the
+  attachment
+- **Upload it to Google Drive, Dropbox, or similar**, then open the
+  Drive/Dropbox app on your phone and download it
+- **Send it via a messaging app** (Telegram, WhatsApp, etc.) that lets
+  you send files, to yourself or a chat you can open on your phone
+- **Copy it over Wi-Fi**: if your phone and computer are on the same
+  Wi-Fi network, many phones show up as a network location you can drag
+  files to from your computer's file browser
+- **Plug in a USB cable just to copy the file** (this does *not* need
+  Developer Options or USB debugging — just copying a file works even
+  in the phone's default "charging only" USB mode): connect the cable,
+  allow file access if your phone asks, then drag `app-debug.apk` from
+  your computer into your phone's Downloads folder
+
+### Step 3: Allow installing this one app
+
+The first time you install an app this way, Android will block it and
+show a warning, because it didn't come from the Play Store. This is
+normal and expected for an app you built yourself — you have to approve
+it once per app:
+
+1. On your phone, open the APK file (usually by tapping it from your
+   notifications, or from the Files/Downloads app)
+2. Android shows a screen saying something like "For your security, your
+   phone is not allowed to install unknown apps from this source"
+3. Tap **Settings** on that screen
+4. Turn on **Allow from this source** (the exact wording depends on your
+   phone — it may be under the app you used to open the file, e.g.
+   "Files", "Chrome", or "Gmail")
+5. Go back — you should now see the normal install screen
+6. Tap **Install**
+
+### Step 4: Use the app
+
+Same as everywhere else in this guide:
+
+1. Open **MB Sayar** from your app drawer
+2. Tap **+**, pick a start date/time and an end date/time already in the
+   past (so you can calculate right away) — e.g. start yesterday, end an
+   hour ago
+3. Tap **Save Measurement**, then tap the new entry
+4. Tap **Calculate** — the first time, it will tell you Usage Access
+   permission is required and give you a button straight to the right
+   Settings screen
+5. Grant **Usage Access** to **MB Sayar** specifically, then go back
+6. Tap **Calculate** again to see the real Mobile/Wi-Fi numbers
+
+### Updating the app later
+
+If you change the code and want to try a newer build, repeat Steps 1–3
+with the new APK file. Android will let you install over the existing
+app as long as the version is the same or newer — you don't need to
+uninstall first.
+
 ## Building and installing on your real phone via the command line
 
-If you'd rather skip Android Studio's Run button and do everything from
-a terminal, follow these steps in order. This assumes you've already
-done "What you need to install first" above (JDK, Android Studio, SDK
-components) and Step 2 (created `local.properties`) — those still apply,
-Android Studio is only needed once to install the SDK, not to run these
-commands.
+If you have a USB cable and don't mind a one-time Developer Options
+setup, this is faster than copying files by hand — it builds and
+installs in a single command. Follow these steps in order. This assumes
+you've already done "What you need to install first" above (JDK, Android
+Studio, SDK components) and Step 2 (created `local.properties`) — those
+still apply, Android Studio is only needed once to install the SDK, not
+to run these commands.
 
 ### Step 1: Turn on Developer Options on your phone
 
