@@ -258,6 +258,10 @@ Open a terminal in the project's root folder and run:
 This produces an installable app file (an "APK") at:
 `app/build/outputs/apk/debug/app-debug.apk`
 
+The same folder also contains a copy under a friendlier name,
+`app/build/outputs/apk/debug/MB-Sayar-1.1.26-debug.apk` — both are the
+identical file; use whichever name is more convenient.
+
 A successful run ends with a line that says `BUILD SUCCESSFUL`. If it
 instead says `BUILD FAILED`, scroll up to the first line starting with
 `ERROR` or `> Task` immediately above a failure — that names the actual
@@ -329,6 +333,10 @@ A successful run ends with `BUILD SUCCESSFUL`, and produces the file at:
 ```
 app/build/outputs/apk/debug/app-debug.apk
 ```
+
+The same folder also contains a copy under a friendlier name,
+`app/build/outputs/apk/debug/MB-Sayar-1.1.26-debug.apk` — both are the
+identical file; use whichever name is more convenient.
 
 That single file (about 30 MB) is the entire installable app — it's
 what you need to get onto your phone.
