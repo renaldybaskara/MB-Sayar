@@ -5,6 +5,7 @@ import com.mbsayar.app.data.MeasurementDao
 import com.mbsayar.app.data.MeasurementEntity
 import com.mbsayar.app.data.MeasurementRepository
 import com.mbsayar.app.data.NetworkUsageSource
+import com.mbsayar.app.data.UsageResultEmbedded
 import com.mbsayar.app.domain.UsageResult
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -78,5 +79,30 @@ class MeasurementDetailViewModelTest {
         val state = viewModel.uiState.value
         assertTrue(state is DetailUiState.Error)
         assertTrue((state as DetailUiState.Error).message == "Measurement period has not finished yet.")
+    }
+
+    @Test
+    fun `existing result opens in calculated state without recalculation`() = runTest {
+        val result = UsageResultEmbedded(
+            mobileRxBytes = 10,
+            mobileTxBytes = 5,
+            wifiRxBytes = 8,
+            wifiTxBytes = 4,
+            coveredStartTime = 1000,
+            coveredEndTime = 2000,
+            calculatedAt = 3000
+        )
+        val entity = MeasurementEntity(id = 1, startTime = 1000, endTime = 2000, createdAt = 500, result = result)
+        val repository = MeasurementRepository(
+            dao = FakeDao(entity),
+            networkSource = object : NetworkUsageSource(statsManager = null) {},
+            hasUsageAccess = { true },
+            now = { 3000L },
+            ioDispatcher = testDispatcher
+        )
+
+        val viewModel = MeasurementDetailViewModel(measurementId = 1, repository = repository)
+
+        assertTrue(viewModel.uiState.value is DetailUiState.Calculated)
     }
 }

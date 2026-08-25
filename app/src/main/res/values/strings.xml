@@ -30,6 +30,7 @@
     <string name="error_invalid_time">Enter an hour from 00–23 and a minute from 00–59.</string>
 
     <string name="detail_title">Measurement Detail</string>
+    <string name="detail_period">Measurement period</string>
     <string name="detail_calculate">Calculate</string>
     <string name="detail_calculating">Calculating network usage…</string>
     <string name="detail_delete">Delete</string>
@@ -37,10 +38,14 @@
     <string name="detail_delete_confirm_message">This measurement will be permanently removed. This does not affect Android\'s own network-statistics history.</string>
     <string name="detail_mobile_download">Mobile Download</string>
     <string name="detail_mobile_upload">Mobile Upload</string>
+    <string name="detail_download">Download</string>
+    <string name="detail_upload">Upload</string>
     <string name="detail_mobile_total">Mobile Total</string>
+    <string name="detail_mobile_usage">Mobile usage</string>
     <string name="detail_wifi_download">Wi-Fi Download</string>
     <string name="detail_wifi_upload">Wi-Fi Upload</string>
     <string name="detail_wifi_total">Wi-Fi Total</string>
+    <string name="detail_wifi_usage">Wi-Fi usage</string>
     <string name="detail_covered_window_caveat">Android reported data for %1$s → %2$s (you requested %3$s → %4$s). Values near the edges of a period may be over-counted because Android reports usage in fixed time blocks.</string>
     <string name="detail_permission_missing">Usage Access permission is required.</string>
     <string name="detail_grant_permission">Grant Permission</string>
