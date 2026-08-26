@@ -98,6 +98,41 @@ app/src/main/java/com/mbsayar/app/
 the actual business rules, and it's fully testable on plain the JVM with
 no emulator.
 
+### Code map
+
+For anyone about to make a change, this maps each architecture concept
+above to the actual file and function that implements it.
+
+| Concept | File | Key function/class |
+|---|---|---|
+| State derivation (SCHEDULED/ACTIVE/etc.) | `domain/MeasurementState.kt` | `stateAt(now)` |
+| Domain model | `domain/Measurement.kt` | `Measurement`, `UsageResult` |
+| Room table | `data/MeasurementEntity.kt`, `data/MeasurementDao.kt`, `data/AppDatabase.kt` | `MeasurementEntity`, `MeasurementDao` |
+| Talks to `NetworkStatsManager` | `data/NetworkUsageSource.kt` | `querySummary()`, `sumBuckets()` (bucket-summing logic, pure/testable) |
+| Usage Access permission check + Settings deep link | `data/UsagePermission.kt` | `isGranted()`, `settingsIntent()` |
+| Orchestrates Room + network queries, all-or-nothing save | `data/MeasurementRepository.kt` | `calculate()`, returns a `CalculationResult` (`Success`/`PeriodNotFinished`/`PermissionMissing`/`StatsUnavailable`/`Failed`) |
+| Manual dependency wiring (no Hilt/Dagger) | `AppContainer.kt`, `MbSayarApplication.kt` | built once in `MbSayarApplication.onCreate()` |
+| Screen navigation graph | `ui/Navigation.kt` | `MbSayarNavHost()` |
+| Measurement List screen | `ui/list/MeasurementListScreen.kt`, `ui/list/MeasurementListViewModel.kt` | exposes `repository.observeAll()` as `StateFlow` |
+| Create Measurement screen | `ui/create/CreateMeasurementScreen.kt`, `ui/create/CreateMeasurementViewModel.kt` | `save()` validates end > start before calling the repository |
+| Measurement Detail screen | `ui/detail/MeasurementDetailScreen.kt`, `ui/detail/MeasurementDetailViewModel.kt` | `calculate()` maps every `CalculationResult` to the exact user-facing message shown in the [Calculation flow](#calculation-flow) below |
+| About screen | `ui/about/AboutScreen.kt` | static — app name + version |
+| App entry point | `MainActivity.kt` | pulls the `AppContainer` off `Application` and hands it to the Compose nav host |
+
+### Tests
+
+| Test file | What it covers |
+|---|---|
+| `test/.../domain/MeasurementStateTest.kt` | All state transitions from `stateAt()` (scheduled → active → ready → calculated, plus exact-boundary cases) |
+| `test/.../data/NetworkUsageSourceTest.kt` | `sumBuckets()` edge cases: empty bucket list, single bucket, multiple buckets, covered-window tracking |
+| `test/.../data/MeasurementRepositoryTest.kt` | The full `calculate()` guard sequence (not-finished / no-permission / success), using fake DAO and fake network source — no Android dependency needed |
+| `test/.../ui/detail/MeasurementDetailViewModelTest.kt` | Detail screen's UI state transitions, including the exact error copy shown to the user |
+| `androidTest/.../data/MeasurementDaoTest.kt` | Real Room CRUD against actual SQLite — the only test that needs a device/emulator, since it exercises the real database engine |
+
+Run unit tests with `.\gradlew.bat testDebugUnitTest` (see
+["Running the automated tests"](#running-the-automated-tests-optional-for-developers)
+below for the full command reference).
+
 ## Calculation flow
 
 ```

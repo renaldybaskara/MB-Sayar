@@ -4,33 +4,52 @@
 
     <string name="list_title">MB Sayar</string>
     <string name="list_add_measurement">Add measurement</string>
-    <string name="list_empty">No measurements yet. Tap + to create one.</string>
+    <string name="list_empty">Tap the add button to set up the first period.</string>
+    <string name="list_empty_heading">No measurements yet</string>
+    <string name="list_measurements_heading">Measurements</string>
 
-    <string name="state_scheduled">Scheduled</string>
-    <string name="state_active">Active</string>
-    <string name="state_ready_to_calculate">Ready to Calculate</string>
-    <string name="state_calculated">Calculated</string>
+    <string name="state_scheduled">Inactive</string>
+    <string name="state_active">On progress</string>
+    <string name="state_ready_to_calculate">Ready to calculate</string>
+    <string name="state_calculated">Done calculating</string>
 
     <string name="create_title">Create Measurement</string>
     <string name="create_start_date">Start Date</string>
     <string name="create_start_time">Start Time</string>
     <string name="create_end_date">End Date</string>
     <string name="create_end_time">End Time</string>
+    <string name="create_start_section">Start</string>
+    <string name="create_end_section">End</string>
+    <string name="create_pick_date">Pick date</string>
     <string name="create_save">Save Measurement</string>
     <string name="error_end_before_start">End time must be later than start time.</string>
+    <string name="create_edit_time">Enter time manually</string>
+    <string name="create_enter_time">Enter time</string>
+    <string name="create_hour">Hour</string>
+    <string name="create_minute">Minute</string>
+    <string name="error_invalid_time">Enter an hour from 00–23 and a minute from 00–59.</string>
 
     <string name="detail_title">Measurement Detail</string>
+    <string name="detail_measurement_summary">Usage measurement</string>
+    <string name="detail_started">Started</string>
+    <string name="detail_ended">Ended</string>
+    <string name="detail_data_used">Data used</string>
+    <string name="detail_period">Measurement period</string>
     <string name="detail_calculate">Calculate</string>
     <string name="detail_calculating">Calculating network usage…</string>
-    <string name="detail_delete">Delete</string>
+    <string name="detail_delete">Delete measurement</string>
     <string name="detail_delete_confirm_title">Delete Measurement</string>
     <string name="detail_delete_confirm_message">This measurement will be permanently removed. This does not affect Android\'s own network-statistics history.</string>
     <string name="detail_mobile_download">Mobile Download</string>
     <string name="detail_mobile_upload">Mobile Upload</string>
+    <string name="detail_download">Download</string>
+    <string name="detail_upload">Upload</string>
     <string name="detail_mobile_total">Mobile Total</string>
+    <string name="detail_mobile_usage">Mobile usage</string>
     <string name="detail_wifi_download">Wi-Fi Download</string>
     <string name="detail_wifi_upload">Wi-Fi Upload</string>
     <string name="detail_wifi_total">Wi-Fi Total</string>
+    <string name="detail_wifi_usage">Wi-Fi usage</string>
     <string name="detail_covered_window_caveat">Android reported data for %1$s → %2$s (you requested %3$s → %4$s). Values near the edges of a period may be over-counted because Android reports usage in fixed time blocks.</string>
     <string name="detail_permission_missing">Usage Access permission is required.</string>
     <string name="detail_grant_permission">Grant Permission</string>
@@ -39,6 +58,7 @@
     <string name="error_calculation_failed">Unable to calculate network usage. Please try again.</string>
 
     <string name="action_cancel">Cancel</string>
+    <string name="action_done">Done</string>
 
     <string name="about_title">About</string>
 </resources>
